@@ -2,6 +2,18 @@
 
 QR ordering for restaurants that already have a POS. Guests scan, order and split the bill from their phones, then come back for a free starter and points, and bring friends. All five stages of `docs/BUILD_SPEC.md`. `BUILD_STATUS.md` lists what is still missing.
 
+## First time on a new computer
+
+Install [Node.js](https://nodejs.org) 22 or newer and [Git](https://git-scm.com). Then:
+
+```sh
+git clone https://github.com/arslan-jpeg/TableLoop.git
+cd TableLoop
+npm ci
+```
+
+The repository is private: you need an invitation, and you must accept it first. The database and demo data are created on the first start.
+
 ## Start the demo
 
 Double-click **Start Demo.bat**, or run `npm run demo`. Keep the window open. It prints two addresses: one for this computer and one for phones on the same Wi-Fi.
