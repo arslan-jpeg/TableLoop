@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf5e9;
+  --color-paper: #fffdf7;
+  --color-line: #e4dcc7;
+  --color-olive: #39431f;
+  --color-olive-soft: #e9ecd9;
+  --color-ink: #24251f;
+  --color-muted: #66644f;
+  --color-citrus: #f0a52b;
+  --color-citrus-soft: #fdeecb;
+  --color-danger: #a3301c;
+  --color-danger-soft: #fbe6df;
+  --color-chart: #6b7f2a;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-young), Georgia, serif;
+}
+
+@layer base {
+  html { background: var(--color-cream); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-sans); min-height: 100dvh; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .5; }
+  :focus-visible { outline: 3px solid var(--color-citrus); outline-offset: 2px; border-radius: 6px; }
+  :is([lang="ur"], [lang="skr"], [lang="pa"]) { font-family: var(--font-urdu), var(--font-sans); line-height: 2.1; }
+  :is([lang="ur"], [lang="skr"], [lang="pa"]) [lang="en"] { font-family: var(--font-sans); line-height: 1.5; }
+  :is([lang="ur"], [lang="skr"], [lang="pa"]) [lang="en"].font-display { font-family: var(--font-display); line-height: 1.25; }
+  :is([lang="ur"], [lang="skr"], [lang="pa"]) :is(h1, h2) { font-family: var(--font-urdu); line-height: 2; }
+}
+
+@layer components {
+  .btn, .btn-main, .btn-accent, .btn-line, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 font-semibold transition-colors; }
+  .btn-main { @apply bg-olive text-cream hover:bg-ink; }
+  .btn-accent { @apply bg-citrus text-ink hover:brightness-95; }
+  .btn-line { @apply border border-line bg-paper text-ink hover:border-olive; }
+  .btn-danger { @apply border border-danger/40 bg-paper text-danger hover:bg-danger-soft; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-paper px-3.5 py-2 text-base text-ink placeholder:text-muted/70; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .card { @apply rounded-2xl border border-line bg-paper; }
+  .chip { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; direction: ltr; }
+  .num.font-display { font-variant-numeric: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media print { .no-print { display: none !important; } html { background: #fff; } }

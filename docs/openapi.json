@@ -1,0 +1,3502 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "TableLoop",
+  "version": "1.0.0",
+  "description": "Used by the TableLoop screens. Money is in paisa (100 = Rs 1). Restaurants are kept apart by the database, so an id from another restaurant answers “not found”."
+ },
+ "paths": {
+  "/api/offer": {
+   "get": {
+    "summary": "The offers a guest can join",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/verify/start": {
+   "post": {
+    "summary": "Send a 6-digit code",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/verify/confirm": {
+   "post": {
+    "summary": "Check the code and open the wallet. Sets the wallet cookie",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/claims": {
+   "post": {
+    "summary": "Claim the free starter. Repeating it returns the first one",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/wallet": {
+   "get": {
+    "summary": "Rewards, points and invitation of this guest",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/wallet/sign-out": {
+   "post": {
+    "summary": "Sign this phone out of the wallet",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/preferences": {
+   "patch": {
+    "summary": "Allow or stop offers",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/benefits": {
+   "post": {
+    "summary": "Put a reward on this bill",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/benefits/{id}/release": {
+   "post": {
+    "summary": "Take a reward off this bill",
+    "tags": [
+     "Guest"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/feedback": {
+   "get": {
+    "summary": "Whether feedback was sent",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "summary": "Send private feedback",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/review-clicks": {
+   "post": {
+    "summary": "Get the Google review link",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/rewards/reserve": {
+   "post": {
+    "summary": "Add a reward by its code",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/benefits/{id}/release": {
+   "post": {
+    "summary": "Take a reward off a bill",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/loyalty": {
+   "get": {
+    "summary": "Reward settings, guests and feedback",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "summary": "Save reward settings",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/catalog": {
+   "post": {
+    "summary": "Say what points buy",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/categories/{id}": {
+   "patch": {
+    "summary": "Say if a category holds starters, mains or other",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/guests/{id}/points": {
+   "post": {
+    "summary": "Add or remove points with a reason",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/feedback/{id}/handled": {
+   "post": {
+    "summary": "Mark feedback as handled",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/demo-clock": {
+   "post": {
+    "summary": "Practice only: move the date",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/messages": {
+   "get": {
+    "summary": "Planned and sent reminders, wording and alerts",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "summary": "Save reminder settings",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/messages/wording": {
+   "post": {
+    "summary": "Change the wording of a reminder",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/messages/jobs/{id}": {
+   "post": {
+    "summary": "Try a reminder again, or say that it did arrive",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/incidents/{id}/resolve": {
+   "post": {
+    "summary": "Close an alert and replay its events",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/practice-stop": {
+   "post": {
+    "summary": "Practice only: reply STOP as the guest",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/unsubscribe": {
+   "post": {
+    "summary": "Stop offers with the signed link in a message",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/webhooks/messages": {
+   "post": {
+    "summary": "Delivery news from the message provider. Signed with WEBHOOK_SECRET",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/invitations/{code}": {
+   "get": {
+    "summary": "What an invitation offers",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/invitations/accept": {
+   "post": {
+    "summary": "Accept an invitation at the table. Body: code",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/referrals/{id}/confirm": {
+   "post": {
+    "summary": "Confirm both people are at the table. Body: seatingId",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/reports": {
+   "get": {
+    "summary": "Report for a period. Query: from, to",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/reports/bills": {
+   "post": {
+    "summary": "One CSV row for each paid bill. Body: from, to",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/translations": {
+   "get": {
+    "summary": "All texts in one language. Query: lang",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "summary": "Check or save translations. Body: lang, csv or rows, approved, apply",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/menu-file": {
+   "get": {
+    "summary": "The menu as CSV",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "summary": "Check or save a menu CSV. Body: csv, apply",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/setup": {
+   "post": {
+    "summary": "Tick a step of the setup guide",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/sample-history": {
+   "post": {
+    "summary": "Practice only: add a month of made-up bills",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/guests/{id}/data": {
+   "post": {
+    "summary": "All data held about one guest",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/guests/{id}/delete": {
+   "post": {
+    "summary": "Delete a guest and keep paid bills without the name",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/me/password": {
+   "post": {
+    "summary": "Change your own password. Signs out other devices",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/plans/{plan}": {
+   "patch": {
+    "summary": "Change a plan",
+    "tags": [
+     "Platform operator"
+    ],
+    "parameters": [
+     {
+      "name": "plan",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/costs": {
+   "patch": {
+    "summary": "Save the cost worksheet",
+    "tags": [
+     "Platform operator"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/businesses/{id}/support": {
+   "post": {
+    "summary": "Look at a restaurant for a short time, with a reason",
+    "tags": [
+     "Platform operator"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/support/end": {
+   "post": {
+    "summary": "Stop looking",
+    "tags": [
+     "Platform operator"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/businesses/{id}/usage": {
+   "get": {
+    "summary": "Counts and costs for six months",
+    "tags": [
+     "Platform operator"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/table-links/{token}": {
+   "get": {
+    "summary": "What a QR code opens: table, restaurant and languages",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/table-sessions": {
+   "post": {
+    "summary": "Join a table. Body: token. Sets the guest cookie",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/guest": {
+   "get": {
+    "summary": "This table: orders and bill",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/menu": {
+   "get": {
+    "summary": "The menu. Query: lang",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/orders": {
+   "post": {
+    "summary": "Place an order. Body: key (one per attempt), lines, note, allergyNote, expectedSubtotal. Repeating the same key never orders twice",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/chat": {
+   "post": {
+    "summary": "Ask the menu. Body: question, previous. Query: lang",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/assistance": {
+   "post": {
+    "summary": "Call staff, ask for the bill or a split",
+    "tags": [
+     "Guest"
+    ],
+    "security": [
+     {
+      "guest": []
+     }
+    ],
+    "x-roles": "guest",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/me": {
+   "get": {
+    "summary": "Who is signed in, and which tablet this is",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "summary": "Sign in with email and password",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/pin-login": {
+   "post": {
+    "summary": "Sign in with a PIN on a registered tablet",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/logout": {
+   "post": {
+    "summary": "Sign out",
+    "tags": [
+     "Open or checked inside"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/orders": {
+   "get": {
+    "summary": "Orders for the kitchen",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter, kitchen",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/orders/{id}/status": {
+   "patch": {
+    "summary": "Move an order forward, or reject or cancel it",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter, kitchen",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/orders/{id}/pos-entered": {
+   "post": {
+    "summary": "Mark an order as typed into the POS",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/floor": {
+   "get": {
+    "summary": "All tables and open requests",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/seatings": {
+   "post": {
+    "summary": "Open a table",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/seatings/{id}/close": {
+   "post": {
+    "summary": "Close a table. A reason is needed when money is unpaid",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/seatings/{id}/bill": {
+   "get": {
+    "summary": "Bill, rewards and orders of one table",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/seatings/{id}/split": {
+   "post": {
+    "summary": "Make bills: single, equal, guest or items",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/checks/{id}/settle": {
+   "post": {
+    "summary": "Record a payment. Refused when expectedTotal is not the current total",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/checks/{id}/refund": {
+   "post": {
+    "summary": "Refund a paid bill. Points and friend offers are taken back",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/assistance/{id}/done": {
+   "post": {
+    "summary": "Mark a request as handled",
+    "tags": [
+     "Staff"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/day": {
+   "get": {
+    "summary": "Sales of one day by payment type",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/cash-closings": {
+   "post": {
+    "summary": "Save a cash count",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/staff/availability": {
+   "patch": {
+    "summary": "Mark a dish sold out or available",
+    "tags": [
+     "Staff"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager, cashier, waiter, kitchen",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin": {
+   "get": {
+    "summary": "Everything the admin page shows",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/dishes": {
+   "post": {
+    "summary": "Add a dish",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/dishes/{id}": {
+   "patch": {
+    "summary": "Change a dish",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/dishes/{id}/approve": {
+   "post": {
+    "summary": "Confirm allergens were checked",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/dishes/{id}/archive": {
+   "post": {
+    "summary": "Remove a dish from the menu",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/categories": {
+   "post": {
+    "summary": "Add a category",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/settings": {
+   "patch": {
+    "summary": "Save tax, fee, languages and POS mode",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/tables": {
+   "post": {
+    "summary": "Add a table, up to the plan limit",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/tables/{id}/rotate": {
+   "post": {
+    "summary": "Replace a QR code",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/staff": {
+   "post": {
+    "summary": "Add a person",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/staff/{id}": {
+   "patch": {
+    "summary": "Turn a person on or off",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/devices": {
+   "post": {
+    "summary": "Register this tablet",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/admin/devices/{id}/remove": {
+   "post": {
+    "summary": "Remove a tablet",
+    "tags": [
+     "Restaurant admin"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "owner, manager",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform": {
+   "get": {
+    "summary": "All restaurants, plans and costs",
+    "tags": [
+     "Platform operator"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/businesses": {
+   "post": {
+    "summary": "Add a restaurant with a 14-day trial",
+    "tags": [
+     "Platform operator"
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/businesses/{id}": {
+   "patch": {
+    "summary": "Change status, plan or AI limit",
+    "tags": [
+     "Platform operator"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/api/platform/businesses/{id}/payments": {
+   "post": {
+    "summary": "Record a subscription payment",
+    "tags": [
+     "Platform operator"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "staff": []
+     }
+    ],
+    "x-roles": "platform",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "guest": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "tl_guest"
+   },
+   "staff": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "tl_staff"
+   }
+  },
+  "responses": {
+   "Problem": {
+    "description": "A problem, in words that can be shown to the person",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "error": {
+         "type": "object",
+         "required": [
+          "code",
+          "message",
+          "requestId"
+         ],
+         "properties": {
+          "code": {
+           "type": "string"
+          },
+          "message": {
+           "type": "string"
+          },
+          "details": {},
+          "requestId": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
