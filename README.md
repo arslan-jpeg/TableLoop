@@ -12,7 +12,7 @@ cd TableLoop
 npm ci
 ```
 
-The repository is private: you need an invitation, and you must accept it first. The database and demo data are created on the first start.
+The database and demo data are created on the first start.
 
 ## Start the demo
 
